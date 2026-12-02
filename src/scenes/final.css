@@ -1,0 +1,226 @@
+/* ── final page ────────────────────────────── */
+
+.final-scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.25rem calc(2.5rem + var(--safe-b));
+  text-align: center;
+}
+
+.final-flower {
+  position: relative;
+  width: min(54vw, 236px, 36vh);
+  aspect-ratio: 200 / 320;
+  margin-bottom: 0.4rem;
+  animation: rise-in 1.6s var(--ease) both;
+}
+
+.final-halo {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 190%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 250, 234, 1),
+    rgba(255, 238, 212, 0.6) 42%,
+    rgba(255, 232, 205, 0) 100%
+  );
+  transform: translate(-50%, -50%);
+  animation: halo-breathe 6s ease-in-out infinite;
+}
+
+.final-twinkles {
+  inset: -8% -36% 30% -36%;
+}
+
+.final-sway {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: sway 7s ease-in-out infinite;
+}
+
+.final-lily {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.final-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+  max-width: 32rem;
+}
+
+.final-heading {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2rem, 7.6vw, 2.9rem);
+  line-height: 1.1;
+  color: var(--ink);
+  max-width: 17ch;
+  animation: rise-in 1.2s var(--ease) 0.5s both;
+}
+
+.final-wish {
+  text-wrap: balance;
+  font-size: clamp(1.06rem, 1rem + 0.3vw, 1.18rem);
+  line-height: 1.75;
+  color: var(--ink-soft);
+  animation: rise-in 1.2s var(--ease) 1.1s both;
+}
+
+.final-love {
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: clamp(2rem, 7.4vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--pink-deep);
+  animation: rise-in 1.2s var(--ease) 1.7s both;
+}
+
+/* virtual hug */
+
+.hug-stage {
+  position: relative;
+  width: min(100%, 340px);
+  height: 0;
+  opacity: 0;
+  transition:
+    height 0.6s var(--ease),
+    opacity 0.5s ease,
+    margin 0.6s var(--ease);
+}
+
+.hug-stage:not(.is-idle) {
+  height: 186px;
+  margin-top: 1.1rem;
+  opacity: 1;
+}
+
+.hug-buddy {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 104px;
+  margin-left: -52px;
+  transform-origin: 50% 100%;
+  transition: transform 1.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.hug-buddy--left {
+  transform: translateX(-120px);
+}
+
+.hug-buddy--right {
+  transform: translateX(120px);
+}
+
+.hug-stage.is-start .hug-buddy {
+  transition: none;
+}
+
+.hug-stage.is-approach .hug-buddy--left {
+  transform: translateX(-46px);
+}
+
+.hug-stage.is-approach .hug-buddy--right {
+  transform: translateX(46px);
+}
+
+.hug-stage.is-hug .hug-buddy {
+  transition-duration: 0.7s;
+}
+
+.hug-stage.is-hug .hug-buddy--left {
+  transform: translateX(-36px) rotate(6deg);
+}
+
+.hug-stage.is-hug .hug-buddy--right {
+  transform: translateX(36px) rotate(-6deg);
+}
+
+.hug-hop {
+  transform-origin: 50% 100%;
+}
+
+.hug-stage.is-approach .hug-hop {
+  animation: hop 0.4s ease-in-out 4 alternate;
+}
+
+.hug-stage.is-hug .hug-hop {
+  animation: cozy 3.2s ease-in-out 0.7s infinite;
+}
+
+.hug-flip {
+  transform: scaleX(-1);
+}
+
+@keyframes hop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cozy {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-2px);
+  }
+}
+
+.hug-heart {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 30px;
+  margin-left: -15px;
+  animation: heart-pop 0.9s var(--ease) 0.35s both;
+}
+
+.hug-heart > svg {
+  width: 30px;
+  height: 28px;
+  animation: heartbeat 1.7s ease-in-out 1.4s infinite;
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.final-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  animation: rise-in 1.2s var(--ease) 2.2s both;
+}

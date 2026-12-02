@@ -1,0 +1,170 @@
+/* ── the little lily with a face ───────────── */
+
+.surprise-scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 4.2rem 1.25rem calc(2rem + var(--safe-b));
+}
+
+.surprise-bubbles {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  width: min(100%, 25rem);
+  min-height: 12.5rem;
+}
+
+.bubble {
+  position: relative;
+  max-width: 92%;
+  padding: 0.95rem 1.2rem 1rem;
+  border-radius: 22px;
+  background: var(--paper);
+  font-family: var(--hand);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 5.4vw, 1.65rem);
+  line-height: 1.28;
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(198, 167, 105, 0.24),
+    0 14px 30px -18px rgba(92, 64, 40, 0.45);
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  transition:
+    opacity 0.6s ease,
+    transform 0.75s var(--ease);
+}
+
+.bubble.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  transform: rotate(45deg);
+  box-shadow: 1px 1px 0 rgba(198, 167, 105, 0.24);
+}
+
+.bubble--one {
+  align-self: flex-start;
+  border-bottom-left-radius: 8px;
+}
+
+.bubble--one::after {
+  left: 42%;
+}
+
+.bubble--two {
+  align-self: flex-end;
+  border-bottom-right-radius: 8px;
+  background: #fdf1ee;
+}
+
+.bubble--two::after {
+  right: 42%;
+}
+
+.surprise-garden {
+  position: relative;
+  width: min(100%, 22rem);
+  height: 250px;
+  clip-path: inset(-260px -60px 0 -60px);
+}
+
+.surprise-buddy {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  width: 160px;
+  margin-left: -80px;
+  animation: peek 2.2s var(--ease) 0.35s both;
+}
+
+@keyframes peek {
+  0% {
+    transform: translateY(108%);
+  }
+  30% {
+    transform: translateY(54%);
+  }
+  62% {
+    transform: translateY(54%);
+  }
+  82% {
+    transform: translateY(-6%);
+  }
+  91% {
+    transform: translateY(2%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.surprise-bow {
+  transform-origin: 50% 100%;
+}
+
+.surprise-scene.step-2 .surprise-bow,
+.surprise-scene.step-3 .surprise-bow {
+  animation: little-bow 1.5s var(--ease) both;
+}
+
+@keyframes little-bow {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(5px) rotate(-8deg);
+  }
+  62% {
+    transform: translateY(4px) rotate(-7deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.surprise-buddy-svg {
+  transform-origin: 50% 100%;
+  animation: sway 5s ease-in-out 2.6s infinite;
+}
+
+.surprise-hearts {
+  top: 14px;
+}
+
+.surprise-grass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 46px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.surprise-actions {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  margin-top: 0.6rem;
+}
+
+.surprise-actions .btn:not(.is-hidden) {
+  animation: rise-in 0.9s var(--ease) both;
+}

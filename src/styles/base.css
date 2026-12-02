@@ -1,0 +1,854 @@
+/* ─────────────────────────────────────────────
+   A Little Lily for You — base styles
+   ───────────────────────────────────────────── */
+
+:root {
+  --ivory: #faf5ea;
+  --paper: #fffdf8;
+  --sage: #9db08a;
+  --sage-deep: #6e8a64;
+  --sage-soft: #cbd7bc;
+  --pink: #d9a7a5;
+  --pink-soft: #f0d6d1;
+  --pink-deep: #b06f6e;
+  --gold: #c6a769;
+  --gold-soft: #e4d2a6;
+  --gold-ink: #94763d;
+  --ink: #4b3f3b;
+  --ink-soft: #74645c;
+
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --ease-io: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .24 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ivory);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── app shell ─────────────────────────────── */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+  /* clip (not hidden) so tilted papers never widen the mobile viewport
+     and position: sticky keeps working */
+  overflow-x: clip;
+}
+
+.scene-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  outline: none;
+  animation: scene-in 0.9s ease both;
+}
+
+.scene-wrap.is-leaving {
+  animation: scene-out 0.6s ease both;
+  pointer-events: none;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── atmosphere ────────────────────────────── */
+
+.atmo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atmo-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.atmo-base {
+  background:
+    radial-gradient(60% 45% at 10% 6%, rgba(240, 214, 209, 0.55), transparent 70%),
+    radial-gradient(55% 40% at 94% 12%, rgba(228, 210, 166, 0.32), transparent 70%),
+    radial-gradient(70% 50% at 88% 96%, rgba(203, 215, 188, 0.45), transparent 70%),
+    radial-gradient(60% 50% at 4% 94%, rgba(240, 214, 209, 0.28), transparent 70%),
+    linear-gradient(180deg, #fbf7ee 0%, #f8f1e4 100%);
+}
+
+.atmo-warm {
+  opacity: 0;
+  transition: opacity 4.5s ease;
+  background:
+    radial-gradient(70% 55% at 50% 28%, rgba(255, 228, 198, 0.7), transparent 72%),
+    radial-gradient(60% 45% at 12% 86%, rgba(242, 202, 192, 0.5), transparent 70%),
+    radial-gradient(55% 45% at 92% 72%, rgba(236, 212, 160, 0.42), transparent 70%),
+    linear-gradient(180deg, rgba(252, 238, 222, 0.55), rgba(250, 228, 214, 0.45));
+}
+
+.atmo.is-warm .atmo-warm {
+  opacity: 1;
+}
+
+.atmo-grain {
+  opacity: 0.6;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+}
+
+.atmo-vignette {
+  background: radial-gradient(120% 90% at 50% 45%, transparent 58%, rgba(120, 92, 64, 0.11) 100%);
+}
+
+.atmo-stars {
+  opacity: 0.65;
+}
+
+/* ── typography helpers ────────────────────── */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+  color: var(--gold-ink);
+}
+
+.eyebrow-petal {
+  width: 10px;
+  height: 15px;
+  transform: rotate(-35deg);
+}
+
+.eyebrow-petal.is-flipped {
+  transform: rotate(35deg);
+}
+
+/* ── buttons ───────────────────────────────── */
+
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.8rem 1.7rem;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+
+.btn:focus-visible,
+.btn-link:focus-visible,
+.music-toggle:focus-visible {
+  outline: 3px solid rgba(198, 167, 105, 0.8);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  color: #5a3a39;
+  background: linear-gradient(180deg, #f7e2dd 0%, #ecc8c2 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(185, 126, 125, 0.2),
+    0 12px 24px -12px rgba(150, 90, 85, 0.6),
+    0 2px 5px rgba(150, 90, 85, 0.12);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(156, 126, 69, 0.38),
+    0 8px 18px -12px rgba(120, 92, 64, 0.4);
+}
+
+@media (hover: hover) {
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+      inset 0 -2px 0 rgba(185, 126, 125, 0.2),
+      0 16px 28px -12px rgba(150, 90, 85, 0.6),
+      0 3px 8px rgba(150, 90, 85, 0.14);
+  }
+  .btn-ghost:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.btn.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.btn-arrow {
+  font-size: 1.35em;
+  line-height: 0.7;
+  margin-top: -0.08em;
+}
+
+.btn-heart {
+  width: 18px;
+  height: 16px;
+  animation: heartbeat 1.8s ease-in-out 2.4s infinite;
+}
+
+.btn-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(156, 126, 69, 0.55);
+  text-underline-offset: 5px;
+  border-radius: 999px;
+}
+
+/* ── music toggle ──────────────────────────── */
+
+.music-toggle {
+  position: fixed;
+  top: calc(12px + var(--safe-t));
+  right: 12px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  background: rgba(255, 253, 248, 0.82);
+  box-shadow:
+    inset 0 0 0 1px rgba(156, 126, 69, 0.36),
+    0 8px 18px -10px rgba(92, 64, 40, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    color 0.3s ease,
+    transform 0.3s var(--ease);
+}
+
+.music-toggle > * {
+  grid-area: 1 / 1;
+}
+
+.music-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.music-slash {
+  width: 25px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.75;
+}
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 7px;
+  align-self: end;
+  margin-bottom: 6px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.music-bars i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: music-bar 0.9s ease-in-out infinite alternate;
+}
+
+.music-bars i:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.music-bars i:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.music-toggle.is-on {
+  color: var(--pink-deep);
+}
+
+.music-toggle.is-on .music-icon {
+  animation: note-bob 2.6s ease-in-out infinite;
+}
+
+.music-toggle.is-on .music-bars {
+  opacity: 0.8;
+}
+
+@keyframes music-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes note-bob {
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+/* ── falling petals ────────────────────────── */
+
+.petal-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  animation: fade-in 2.4s ease both;
+}
+
+.petal-fall {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--size);
+  height: calc(var(--size) * 1.5);
+  animation: petal-fall var(--dur) linear var(--delay) infinite both;
+}
+
+.petal-sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--o, 1);
+  animation: petal-sway var(--sway) ease-in-out infinite alternate;
+}
+
+.petal-spin {
+  width: 100%;
+  height: 100%;
+  animation: petal-spin var(--spin) linear infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -14vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-sway {
+  from {
+    transform: translateX(-16px) rotate(-16deg);
+  }
+  to {
+    transform: translateX(16px) rotate(16deg);
+  }
+}
+
+@keyframes petal-spin {
+  from {
+    transform: rotate3d(1, 0.5, 0.2, 0deg);
+  }
+  to {
+    transform: rotate3d(1, 0.5, 0.2, 360deg);
+  }
+}
+
+.petal-burst {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 0;
+  height: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.petal-burst-item {
+  position: absolute;
+  top: 0;
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: calc(var(--size) * 1.5);
+  opacity: 0;
+  animation: petal-burst var(--dur) var(--ease) var(--delay) forwards;
+}
+
+@keyframes petal-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 24px) rotate(0deg) scale(0.6);
+  }
+  14% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--bx), var(--by)) rotate(var(--rot)) scale(1);
+  }
+}
+
+/* ── stars & hearts ────────────────────────── */
+
+.twinkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.twinkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.float-hearts {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.float-heart {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  animation: heart-rise 2.8s ease-out var(--delay) forwards;
+}
+
+@keyframes heart-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, var(--rise)) scale(0.9) rotate(12deg);
+  }
+}
+
+/* ── lily buddy (the little face) ──────────── */
+
+.buddy {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.buddy-arm {
+  transition: transform 0.7s var(--ease);
+}
+
+.buddy-arm--l {
+  transform: rotate(-58deg);
+}
+
+.buddy-arm--r {
+  transform: rotate(58deg);
+}
+
+.arms-fidget .buddy-arm--l {
+  animation: fidget-l 0.6s ease-in-out infinite alternate;
+}
+
+.arms-fidget .buddy-arm--r {
+  animation: fidget-r 0.6s ease-in-out 0.15s infinite alternate;
+}
+
+.arms-wave .buddy-arm--r {
+  animation: wave 0.9s ease-in-out infinite alternate;
+}
+
+.arms-hug .buddy-arm--r {
+  transform: rotate(84deg);
+}
+
+.arms-hug .buddy-arm--l {
+  transform: rotate(-46deg);
+}
+
+@keyframes fidget-l {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes fidget-r {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(28deg);
+  }
+  to {
+    transform: rotate(62deg);
+  }
+}
+
+.buddy-head {
+  transition: transform 0.6s var(--ease);
+}
+
+.mood-nervous .buddy-head {
+  animation: nervous-wobble 2.8s ease-in-out infinite;
+}
+
+.mood-happy .buddy-head {
+  transform: rotate(4deg);
+}
+
+@keyframes nervous-wobble {
+  0%,
+  58%,
+  100% {
+    transform: rotate(0deg);
+  }
+  64% {
+    transform: rotate(-4.5deg);
+  }
+  70% {
+    transform: rotate(3.5deg);
+  }
+  76% {
+    transform: rotate(-2.5deg);
+  }
+  82% {
+    transform: rotate(1deg);
+  }
+}
+
+.buddy-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.4s ease-in-out infinite;
+}
+
+.buddy-pupils {
+  animation: look 4.6s ease-in-out infinite;
+}
+
+.buddy-blush {
+  opacity: 0.6;
+  transition: opacity 0.6s ease;
+}
+
+.mood-nervous .buddy-blush,
+.mood-happy .buddy-blush {
+  opacity: 0.9;
+}
+
+.buddy-sweat {
+  animation: sweat 2.6s ease-in infinite;
+}
+
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes look {
+  0%,
+  28% {
+    transform: translateX(0);
+  }
+  36%,
+  52% {
+    transform: translateX(-1.5px);
+  }
+  60%,
+  78% {
+    transform: translateX(1.5px);
+  }
+  86%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sweat {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+/* ── shared keyframes ──────────────────────── */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.82;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.14);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+/* ── reduced motion ────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .twinkles,
+  .float-hearts,
+  .music-bars {
+    display: none;
+  }
+}

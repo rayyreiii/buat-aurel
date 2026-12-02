@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Atmosphere from './components/Atmosphere';
-import MusicToggle from './components/MusicToggle';
+import MusicToggle, { type MusicHandle } from './components/MusicToggle';
 import SvgDefs from './components/SvgDefs';
 import { useReducedMotion } from './lib/hooks';
 import BloomScene from './scenes/BloomScene';
@@ -28,6 +28,7 @@ export default function App() {
   const [warm, setWarm] = useState(() => scene === 'surprise' || scene === 'final');
   const [visit, setVisit] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
+  const musicRef = useRef<MusicHandle>(null);
   const timer = useRef<number | null>(null);
   const firstRender = useRef(true);
 
@@ -66,10 +67,12 @@ export default function App() {
     <div className={`app scene-${scene}`}>
       <SvgDefs />
       <Atmosphere warm={warm} />
-      <MusicToggle />
+      <MusicToggle ref={musicRef} />
 
       <main ref={mainRef} key={visit} tabIndex={-1} className={`scene-wrap ${leaving ? 'is-leaving' : ''}`}>
-        {scene === 'opening' && <OpeningScene onOpened={() => go('letter', 250)} />}
+        {scene === 'opening' && (
+          <OpeningScene onStart={() => musicRef.current?.play()} onOpened={() => go('letter', 250)} />
+        )}
         {scene === 'letter' && <LetterScene onFinish={() => go('bloom')} />}
         {scene === 'bloom' && <BloomScene onBloom={() => setWarm(true)} onNext={() => go('surprise')} />}
         {scene === 'surprise' && <SurpriseScene onNext={() => go('final', 800)} />}

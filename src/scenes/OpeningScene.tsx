@@ -5,13 +5,14 @@ import { opening, siteTitle } from '../config/letter';
 import { useLater, useReducedMotion } from '../lib/hooks';
 import './opening.css';
 
-export default function OpeningScene({ onOpened }: { onOpened: () => void }) {
+export default function OpeningScene({ onOpened, onStart }: { onOpened: () => void; onStart?: () => void }) {
   const reduced = useReducedMotion();
   const later = useLater();
   const [step, setStep] = useState<EnvelopeStep>(0);
 
   const open = () => {
     if (step !== 0) return;
+    onStart?.(); // runs inside the tap, so the browser lets the music start
     if (reduced) {
       setStep(4);
       later(onOpened, 200);

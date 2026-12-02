@@ -69,7 +69,8 @@ export const finale = {
 };
 
 /**
- * Background music.
+ * Background music. (Browsers block sound until the visitor taps something,
+ * so "autoplay" starts it on the "Buka suratnya" tap.)
  * - Leave `src` empty to use the built-in music box (an original melody
  *   generated in the browser — no audio file, no copyright issues).
  * - Or drop your own royalty-free file into `public/music/` and set
@@ -77,6 +78,8 @@ export const finale = {
  *   falls back to the music box automatically.
  */
 export const music = {
+  /** Start the music automatically when "Buka suratnya" is tapped. */
+  autoplayOnOpen: true,
   src: '',
   volume: 0.35,
   labelOn: 'matikan musik',

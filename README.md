@@ -40,7 +40,7 @@ The letter is rendered with `white-space: pre-wrap`, so spacing, punctuation and
 
 ## Music
 
-- Music **never autoplays**. It only starts when the round ♪ button (top-right) is tapped.
+- Music starts automatically when **"Buka suratnya"** is tapped (browsers block sound before a tap, so it can't start before that). The round ♪ button (top-right) turns it off or on. Set `music.autoplayOnOpen = false` to start it only from the button.
 - By default it plays a gentle **original music-box lullaby** written for this site and generated live with the Web Audio API. There's no audio file and no copyright concern.
 - To use your own (licensed or royalty-free) track, put it in `public/music/` (e.g. `public/music/lily.mp3`) and set `music.src = 'music/lily.mp3'` in the config. If the file can't load, it falls back to the music box.
 

@@ -1,13 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { music } from '../config/letter';
 import { MusicBox } from '../lib/musicBox';
 
+export interface MusicHandle {
+  /** Start the music (call from inside a click/tap so the browser allows audio). */
+  play: () => void;
+}
+
 /**
- * Small round music button. Never autoplays.
+ * Small round music button. Browsers only allow sound after a tap, so the
+ * music starts together with "Buka suratnya" (via `play()`), and can be
+ * switched off/on any time with this button.
  * Uses `music.src` from the config if set, otherwise the built-in music box.
  */
-export default function MusicToggle() {
+export default function MusicToggle({ ref }: { ref?: Ref<MusicHandle> }) {
   const [on, setOn] = useState(false);
+  const onRef = useRef(false);
+  onRef.current = on;
   const [unavailable, setUnavailable] = useState(false);
   const boxRef = useRef<MusicBox | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -85,6 +94,17 @@ export default function MusicToggle() {
       if (!ok) setOn(false);
     }
   };
+
+  useImperativeHandle(ref, () => ({
+    play: () => {
+      if (onRef.current || !music.autoplayOnOpen) return;
+      onRef.current = true;
+      setOn(true);
+      void start().then((ok) => {
+        if (!ok) setOn(false);
+      });
+    },
+  }));
 
   // pause quietly while the tab is in the background
   useEffect(() => {
